@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>India Academic Opportunities | FDPs, Conferences & Funding</title>
+<style>
+:root{--navy:#10243a;--blue:#1769aa;--teal:#087e8b;--bg:#f3f6fa;--ink:#1d2b3a;--muted:#637386;--line:#dce4ed;--green:#16834a;--amber:#a65c00}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 Arial, sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#10243a,#145b80);color:#fff;padding:30px max(20px,calc((100% - 1180px)/2))}
+header h1{margin:0 0 8px;font-size:clamp(24px,4vw,36px)}header p{margin:0;color:#d9e9f4;max-width:850px}
+.wrap{max-width:1180px;margin:22px auto;padding:0 18px}
+.notice{background:#fff8e8;border:1px solid #f0d49b;border-left:5px solid #d18a17;padding:13px 16px;border-radius:8px;margin-bottom:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:11px;padding:16px;box-shadow:0 2px 8px #14283b08}
+.stat strong{display:block;font-size:25px;color:var(--blue)}.stat span{color:var(--muted);font-size:13px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+input,select{padding:11px 12px;border:1px solid #cbd6e2;border-radius:7px;background:#fff;color:var(--ink);font:inherit}
+input{flex:1;min-width:220px}select{min-width:160px}
+button,.btn{border:0;background:var(--blue);color:white;padding:10px 14px;border-radius:7px;cursor:pointer;text-decoration:none;font-weight:600;display:inline-block}
+button.secondary,.btn.secondary{background:#e8f0f7;color:#174b72}
+h2{font-size:20px;margin:22px 0 10px}
+.tablebox{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;min-width:980px}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#eaf1f7;color:#243c53;font-size:13px;position:sticky;top:0}td{font-size:14px}
+.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#e9f2fb;color:#185a8d;font-size:12px;font-weight:700}
+.open{background:#e4f5eb;color:#12653a}.rolling{background:#e9f2fb;color:#185a8d}.verify{background:#fff1db;color:#8a5000}
+.small{font-size:12px;color:var(--muted)}.agencygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.agency a{color:var(--blue);font-weight:700;text-decoration:none}.agency p{margin:7px 0;color:var(--muted);font-size:13px}
+footer{color:var(--muted);font-size:12px;padding:25px 0 40px}
+.empty{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.agencygrid{grid-template-columns:1fr}header{padding:24px 18px}}
+</style></head>
+<body>
+<header><h1>India Academic Opportunities</h1>
+<p>Discover Faculty Development Programmes (FDPs), ATAL programmes, conferences, seminars, workshops, research grants and travel support from Indian funding agencies.</p></header>
+<main class="wrap">
+<div class="notice"><strong>Important:</strong> This is a static discovery page, not an official government portal. It provides verified official-source links and a starter list of calls visible on <strong>1 December 2026</strong>. Always open the official notification to confirm deadlines, eligibility, funding limits and application status before applying.</div>
+<div class="stats">
+<div class="stat"><strong id="total">0</strong><span>Listed opportunities</span></div>
+<div class="stat"><strong id="openCount">0</strong><span>Open / rolling calls in this list</span></div>
+<div class="stat"><strong>8+</strong><span>Agency portals tracked</span></div>
+<div class="stat"><strong id="updated">01 Dec 2026</strong><span>Starter list checked</span></div>
+</div>
+<div class="toolbar">
+<input id="search" placeholder="Search title, agency, topic or category…" aria-label="Search opportunities">
+<select id="agency"><option value="">All agencies</option></select>
+<select id="category"><option value="">All categories</option><option>Research Grant</option><option>Conference / Seminar</option><option>Travel Support</option><option>FDP / Training</option><option>Research & Development</option></select>
+<select id="status"><option value="">All statuses</option><option>Open</option><option>Rolling</option><option>Verify status</option></select>
+<button onclick="resetFilters()" class="secondary">Reset</button>
+</div>
+<h2>Opportunities and funding calls</h2>
+<div class="small" style="margin-bottom:8px">Use “Official details / Apply” to open the agency or application portal. “Verify status” means the source is a scheme directory or participant calendar, not confirmation of an active funding call.</div>
+<div class="tablebox"><table><thead><tr><th>Opportunity / Scheme</th><th>Agency</th><th>Category</th><th>Deadline / Window</th><th>Eligibility / Notes</th><th>Status</th><th>Official link</th></tr></thead><tbody id="rows"></tbody></table><div id="empty" class="empty" hidden>No matching opportunities. Try changing your filters.</div></div>
+<h2>Official agency portals</h2>
+<div class="agencygrid">
+<div class="panel agency"><a href="https://atalacademy.aicte.gov.in/" target="_blank" rel="noopener">AICTE–ATAL Academy</a><p>Browse approved FDPs, workshops and training programmes; participant applications are made through the ATAL portal.</p></div>
+<div class="panel agency"><a href="https://www.aicte-india.org/" target="_blank" rel="noopener">AICTE</a><p>Official AICTE announcements, schemes, approvals and institutional notices.</p></div>
+<div class="panel agency"><a href="https://www.ugc.gov.in/" target="_blank" rel="noopener">UGC</a><p>University and higher-education notices, schemes, regulations and calls.</p></div>
+<div class="panel agency"><a href="https://anrf.gov.in/" target="_blank" rel="noopener">ANRF</a><p>Research funding calls, fellowships, international travel support and seminar/symposia support.</p></div>
+<div class="panel agency"><a href="https://anrfonline.in/ANRF/HomePage" target="_blank" rel="noopener">ANRF Proposal Portal</a><p>Ongoing and upcoming calls, proposal submission and application tracking.</p></div>
+<div class="panel agency"><a href="https://dbtctep.gov.in/" target="_blank" rel="noopener">DBT–CTEP</a><p>Conference, travel, exhibition and popular lecture support in biotechnology.</p></div>
+<div class="panel agency"><a href="https://www.dbtepromis.nic.in/" target="_blank" rel="noopener">DBT eProMIS</a><p>Department of Biotechnology R&amp;D project proposal submission and tracking.</p></div>
+<div class="panel agency"><a href="https://www.icssr.org/" target="_blank" rel="noopener">ICSSR</a><p>Social-science research grants, seminars, conferences and fellowships.</p></div>
+<div class="panel agency"><a href="https://www.csir.res.in/" target="_blank" rel="noopener">CSIR</a><p>Research programmes, symposium support and travel assistance information.</p></div>
+<div class="panel agency"><a href="https://www.indiascienceandtechnology.gov.in/funding-opportunities/grants-for-conference-seminars" target="_blank" rel="noopener">India Science &amp; Technology Funding Directory</a><p>Central discovery directory listing conference, seminar and travel-support schemes across agencies.</p></div>
+<div class="panel agency"><a href="https://dst.gov.in/" target="_blank" rel="noopener">Department of Science &amp; Technology</a><p>Science and technology schemes, calls and programme announcements.</p></div>
+<div class="panel agency"><a href="https://www.icmr.gov.in/" target="_blank" rel="noopener">ICMR</a><p>Biomedical and health research calls, fellowships and travel-related opportunities.</p></div>
+</div>
+<h2>How daily updates work</h2>
+<div class="panel">
+<p><strong>For this standalone HTML version:</strong> the table is a curated starter list and does not automatically scrape government websites. The page can be opened any day, but new rows and deadline changes require the data to be refreshed from official portals.</p>
+<p>For genuinely automatic day-by-day updates, host the page with a small backend or scheduled workflow that checks official RSS feeds/APIs/announcement pages, normalizes the results, and updates a JSON file. Some portals do not expose public feeds or APIs, and may require manual verification. Avoid scraping login-protected pages.</p>
+<p><button onclick="window.open('https://anrfonline.in/ANRF/HomePage','_blank')">Check latest ANRF calls</button> <button class="secondary" onclick="window.open('https://atalacademy.aicte.gov.in/','_blank')">Check ATAL FDP calendar</button> <button class="secondary" onclick="window.open('https://www.indiascienceandtechnology.gov.in/funding-opportunities/grants-for-conference-seminars','_blank')">Check conference grants directory</button></p>
+</div>
+<footer>Last starter-list review: 1 December 2026. Links are provided for convenience. This portal is independently prepared and is not affiliated with AICTE, UGC, ANRF, DST, DBT, CSIR, ICSSR or any Government of India department. No funding amount or eligibility is inferred where the official call must be consulted.</footer>
+</main>
+<script>
+const opportunities = [
+{title:"Prime Minister Early Career Research Grant (PM-ECRG)",agency:"ANRF",category:"Research Grant",deadline:"2 Dec 2026, 5:00 PM",eligibility:"Early-career researchers; check current call document and institutional conditions.",status:"Open",url:"https://anrfonline.in/ANRF/HomePage"},
+{title:"ANRF MAHA – Artificial Intelligence for Science & Engineering (AI-SE), 2nd Call",agency:"ANRF",category:"Research Grant",deadline:"21 Dec 2026, 5:00 PM",eligibility:"Research proposal call; consult the official call text for scope and applicant eligibility.",status:"Open",url:"https://anrfonline.in/ANRF/HomePage"},
+{title:"ANRF MAHA Renewable Energy – Pre-proposal call",agency:"ANRF",category:"Research Grant",deadline:"18 Dec 2026 (time shown on portal)",eligibility:"Pre-proposal; check thematic scope, lead applicant and institutional requirements.",status:"Open",url:"https://anrfonline.in/ANRF/HomePage"},
+{title:"ANRF International Travel Support (ITS)",agency:"ANRF",category:"Travel Support",deadline:"1 Jan – 31 Dec 2026 (portal-listed window)",eligibility:"Researchers seeking eligible international conference travel support; verify scheme guidelines and application lead time.",status:"Rolling",url:"https://anrf.gov.in/"},
+{title:"ANRF Seminar / Symposia Support",agency:"ANRF",category:"Conference / Seminar",deadline:"1 Jan – 31 Dec 2026 (portal-listed window)",eligibility:"Professional bodies / eligible organizers; verify current guidelines and proposal timing.",status:"Rolling",url:"https://anrf.gov.in/"},
+{title:"AICTE–ATAL Faculty Development Programmes",agency:"AICTE–ATAL",category:"FDP / Training",deadline:"Varies by FDP; check month-wise calendar",eligibility:"Faculty and other participant categories as specified in each FDP notice. This is a participant programme listing, not a general cash grant.",status:"Verify status",url:"https://atalacademy.aicte.gov.in/"},
+{title:"DBT–CTEP: Conference / Seminar / Symposium / Workshop assistance",agency:"DBT",category:"Conference / Seminar",deadline:"Check current portal notice",eligibility:"Eligible institutions/organizers in biotechnology-related areas; guidelines specify conditions.",status:"Verify status",url:"https://dbtctep.gov.in/"},
+{title:"DBT Travel Support under CTEP",agency:"DBT",category:"Travel Support",deadline:"Check current portal notice",eligibility:"Biotechnology researchers presenting relevant work at eligible international events; see scheme rules.",status:"Verify status",url:"https://dbtctep.gov.in/"},
+{title:"DBT Translational Biotechnology Research Networks",agency:"DBT",category:"Research & Development",deadline:"7 Sep 2026 – 7 Sep 2027 (rolling advertisement)",eligibility:"Concept proposal submission; verify programme scope and applicant requirements on eProMIS.",status:"Rolling",url:"https://www.dbtepromis.nic.in/"},
+{title:"ICSSR: Organization of National / International Seminars and Conferences",agency:"ICSSR",category:"Conference / Seminar",deadline:"Applications accepted through the year; submit at least 3 months before event (per scheme page)",eligibility:"Social-science focused seminars/conferences; institution forwarding and prescribed documents required.",status:"Rolling",url:"https://www.icssr.org/organization-international-and-national-seminars-conferences-india"},
+{title:"UGC: Organising Conferences, Workshops and Seminars in Colleges",agency:"UGC",category:"Conference / Seminar",deadline:"Check current UGC notification; directory listing may be historical",eligibility:"Check current scheme availability, applicant institution category and guidelines before planning.",status:"Verify status",url:"https://www.ugc.gov.in/"},
+{title:"CSIR Symposium / Seminar / Conference / Workshop Support",agency:"CSIR",category:"Conference / Seminar",deadline:"Check current CSIR scheme notice",eligibility:"Eligible academic/research institutions and organizers; confirm current application process.",status:"Verify status",url:"https://www.csir.res.in/"},
+{title:"CSIR Travel Grant",agency:"CSIR",category:"Travel Support",deadline:"Check current scheme notice",eligibility:"Young Indian research scholars/scientists presenting accepted papers at eligible overseas events; age and prior-support conditions may apply.",status:"Verify status",url:"https://www.indiascienceandtechnology.gov.in/funding-opportunities/grants-for-conference-seminars/csir-travel-grant"},
+{title:"DST / ANRF Assistance to Professional Bodies & Seminars / Symposia",agency:"DST / ANRF",category:"Conference / Seminar",deadline:"Check current ANRF call and scheme guidelines",eligibility:"Partial support for eligible academic institutions, research laboratories, professional bodies and non-profit organizations; conditions apply.",status:"Verify status",url:"https://www.indiascienceandtechnology.gov.in/programme-schemes/human-resource-and-development/assistance-professional-bodies-seminarssymposia"},
+{title:"ICMR International Travel by Non-ICMR Scientists",agency:"ICMR",category:"Travel Support",deadline:"Check current ICMR notice",eligibility:"Relevant biomedical/health researchers; confirm eligibility and current availability.",status:"Verify status",url:"https://www.icmr.gov.in/"}
+];
+const rows=document.getElementById('rows'), search=document.getElementById('search'), agency=document.getElementById('agency'), category=document.getElementById('category'), status=document.getElementById('status');
+[...new Set(opportunities.map(x=>x.agency))].sort().forEach(a=>{let o=document.createElement('option');o.value=a;o.textContent=a;agency.appendChild(o)});
+function render(){
+ const q=search.value.toLowerCase();
+ const filtered=opportunities.filter(x=>(!q||[x.title,x.agency,x.category,x.eligibility].join(' ').toLowerCase().includes(q))&&(!agency.value||x.agency===agency.value)&&(!category.value||x.category===category.value)&&(!status.value||x.status===status.value));
+ rows.innerHTML='';
+ filtered.forEach(x=>{const tr=document.createElement('tr');const badge=x.status==='Open'?'open':x.status==='Rolling'?'rolling':'verify';
+ tr.innerHTML=`<td><strong>${x.title}</strong></td><td>${x.agency}</td><td>${x.category}</td><td>${x.deadline}</td><td>${x.eligibility}</td><td><span class="pill ${badge}">${x.status}</span></td><td><a class="btn" href="${x.url}" target="_blank" rel="noopener">Official details / Apply ↗</a></td>`;rows.appendChild(tr)});
+ document.getElementById('empty').hidden=filtered.length!==0;
+ document.getElementById('total').textContent=opportunities.length;
+ document.getElementById('openCount').textContent=opportunities.filter(x=>x.status==='Open'||x.status==='Rolling').length;
+}
+function resetFilters(){search.value='';agency.value='';category.value='';status.value='';render()}
+[search,agency,category,status].forEach(el=>el.addEventListener('input',render));render();
+</script>
+</body></html>
